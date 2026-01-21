@@ -1,0 +1,32 @@
+from tkinter import *
+
+
+import random
+
+def change():
+    options = ['камень', 'ножницы', 'бумага']
+    random_choice = random.choice(options)
+    result_label.config(text=random_choice)
+def del_str():
+    result_label.config(text='')
+
+root = Tk()
+root.title('Заголовок')
+root.geometry('500x500')
+root.resizable(0, 0)
+
+frame_bottom = LabelFrame(root)
+frame_bottom.pack(side=BOTTOM)
+
+result_label = Label(frame_bottom, text='', font='Arial 15', bg= 'pink', width=20, height=5)
+result_label.pack(side=TOP, pady=10)
+
+
+
+
+Button(frame_bottom, text='камень', font='Arial 14 bold', activebackground='grey', activeforeground ='blue', command=change).pack()
+Button(frame_bottom, text=' ножницы', font='Arial 14 bold', activebackground='grey', activeforeground ='blue',command=change ).pack()
+Button(frame_bottom, text='бумага', font='Arial 14 bold', activebackground='grey', activeforeground ='blue', command=change ).pack()
+Button(frame_bottom, text='очистить', font='Arial 14 bold', activebackground='grey', activeforeground ='blue', command=del_str ).pack()
+
+root.mainloop()
